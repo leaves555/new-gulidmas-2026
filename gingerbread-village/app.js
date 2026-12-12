@@ -125,8 +125,8 @@
       addWarmth(6);
       if (pairs === ICONS.length) {
         gamesWon += 1;
-        toast.textContent = `You matched every gift in ${moves} moves! The Yule Log is lit!`;
         addWarmth(25);
+        toast.textContent = `You matched every gift in ${moves} moves! The Yule Log is lit!`;
       }
     } else {
       locked = true;
