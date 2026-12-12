@@ -1,0 +1,33 @@
+name: Guildmas Stop D - TODO Digest Elf
+
+on:
+  schedule:
+    - cron: "0 22 * * *"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  todo-digest-elf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (full history for blame)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run TODO Digest Elf
+        run: |
+          python3 automation/todo_digest_elf.py --repo . --out TODO_DIGEST.md
+          cat TODO_DIGEST.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Digest
+        uses: actions/upload-artifact@v4
+        with:
+          name: todo-digest
+          path: TODO_DIGEST.md

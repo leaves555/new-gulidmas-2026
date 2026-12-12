@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yule Valley · Guildmas Stop O</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="hud">
+    <div>
+      <span class="badge">STOP O · CABIN VALLEY EDITION</span>
+      <h1>Yule Valley</h1>
+      <p class="subtitle">Warm up the cabins, then match the gingerbread gifts to light the Yule Log.</p>
+    </div>
+    <div class="hud-right">
+      <div class="meter-box">
+        <div class="meter-label"><span>Yule Warmth</span><span id="warm-pct">0%</span></div>
+        <div class="meter-bar"><div id="warm-fill" class="meter-fill"></div></div>
+      </div>
+      <div class="controls">
+        <button id="btn-new" class="btn btn-primary">New Match Game</button>
+        <button id="btn-sound" class="btn">Sound: On</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="toast" class="toast" role="status" aria-live="polite">Welcome to Yule Valley! Click a cabin or flip a gift card.</div>
+
+    <section class="cabins" aria-label="Cabins">
+      <article class="cabin" data-name="Elf Cabin" data-note="Tiny boots by the fire."><div class="smoke"></div><div class="roof"></div><div class="wall"><i class="win"></i><i class="door"></i></div><span class="tag">Elf Cabin</span></article>
+      <article class="cabin" data-name="Droid Lodge" data-note="Droids recharging by the hearth."><div class="smoke"></div><div class="roof"></div><div class="wall"><i class="win"></i><i class="door"></i></div><span class="tag">Droid Lodge</span></article>
+      <article class="cabin" data-name="Yule Log Hall" data-note="The great log crackles."><div class="smoke"></div><div class="roof"></div><div class="wall"><i class="win"></i><i class="door"></i></div><span class="tag">Yule Log Hall</span></article>
+    </section>
+
+    <section class="match-panel" aria-label="Gift matching game">
+      <div class="match-head"><strong>Gift Match</strong><span id="match-stats">Moves: 0 · Pairs: 0/8</span></div>
+      <div id="board" class="board"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>12 Days of Guildmas · Stop O</span>
+    <span id="stats">Warm: 0/3 · Games Won: 0</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
